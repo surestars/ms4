@@ -3,10 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <title>Redirecting…</title>
-  <link rel="canonical" href="https://bio-bn.pages.dev/">
-  <meta http-equiv="refresh" content="0; url=https://bio-bn.pages.dev/">
-  <script>window.location.replace("https://bio-bn.pages.dev/");</script>
+
+  <script>
+    (function () {
+      // Per-path counter, so different short links don't share rotation.
+      // Bump v1 -> v2 to reset everyone's rotation.
+      var KEY    = 'rotate_dest_v1_' + location.pathname;
+
+      var DEST_A = 'https://bio-bn.pages.dev/';               // 1st, 3rd, 5th… visit
+      var DEST_B = 'https://my-streaming-site.pages.dev/';    // 2nd, 4th, 6th… visit
+
+      var hits = 0;
+      try { hits = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
+
+      var target = (hits % 2 === 0) ? DEST_A : DEST_B;
+
+      try { localStorage.setItem(KEY, String(hits + 1)); } catch (e) {}
+
+      window.location.replace(target);
+    })();
+  </script>
+
+  <!-- If JS is disabled: safe fallback to bio-bn (bots, scrapers, no-JS readers) -->
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://bio-bn.pages.dev/">
+  </noscript>
 </head>
 <body>
   <p>Redirecting… <a href="https://bio-bn.pages.dev/">Click here</a> if not redirected.</p>
