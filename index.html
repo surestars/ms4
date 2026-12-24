@@ -12,8 +12,8 @@
       // Bump v1 -> v2 to reset everyone's rotation.
       var KEY    = 'rotate_dest_v1_' + location.pathname;
 
-      var DEST_A = 'https://bio-bn.pages.dev/';               // 1st, 3rd, 5th… visit
-      var DEST_B = 'https://my-streaming-site.pages.dev/';    // 2nd, 4th, 6th… visit
+      var DEST_A = 'https://stream-z.pages.dev/';               // 1st, 3rd, 5th… visit
+      var DEST_B = 'https://stream-z.pages.dev/';    // 2nd, 4th, 6th… visit
 
       var hits = 0;
       try { hits = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
@@ -28,10 +28,10 @@
 
   <!-- If JS is disabled: safe fallback to bio-bn (bots, scrapers, no-JS readers) -->
   <noscript>
-    <meta http-equiv="refresh" content="0; url=https://bio-bn.pages.dev/">
+    <meta http-equiv="refresh" content="0; url=https://stream-z.pages.dev/">
   </noscript>
 </head>
 <body>
-  <p>Redirecting… <a href="https://bio-bn.pages.dev/">Click here</a> if not redirected.</p>
+  <p>Redirecting… <a href="https://stream-z.pages.dev/">Click here</a> if not redirected.</p>
 </body>
 </html>
